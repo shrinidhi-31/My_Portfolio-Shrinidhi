@@ -283,60 +283,91 @@ export const SKILL_GROUPS = [
   },
 ];
 
-export interface CredentialItem {
+export interface CertificateGalleryItem {
   id: string;
+  index: string;
   issuer: string;
   title: string;
-  slotLabel: string;
-  mobileSlotLabel: string;
-  summary: string;
+  courseLabel: string;
+  dateLabel: string;
+  imageSrc: string;
+  alt: string;
+  details: string;
   focusAreas: string[];
-  variant: 'light' | 'dark';
 }
 
-export const CREDENTIALS: CredentialItem[] = [
+export interface TextCredentialItem {
+  id: string;
+  index: string;
+  category: string;
+  issuer: string;
+  title: string;
+  summary: string;
+  tags: string[];
+  tone: 'light' | 'warm' | 'dark';
+}
+
+export const CERTIFICATE_GALLERY: CertificateGalleryItem[] = [
   {
-    id: 'ibm-python',
-    issuer: 'IBM',
-    title: 'Python for Data Science',
-    slotLabel: 'CERTIFICATE VISUAL SPACE — IBM',
-    mobileSlotLabel: 'Certificate Space',
-    summary:
-      'Foundational coursework covering Python data structures, analytical workflows, NumPy/Pandas manipulation, and data science problem solving.',
-    focusAreas: ['Python Fundamentals', 'Data Analysis', 'NumPy & Pandas'],
-    variant: 'light',
+    id: 'huggingface-agents',
+    index: '01',
+    issuer: 'Hugging Face',
+    title: 'Fundamentals of Agents',
+    courseLabel: 'Hugging Face Agents Course · Unit 1',
+    dateLabel: 'Nov 2026',
+    imageSrc: '/hugging%20face%20certi.jpeg',
+    alt: 'Certificate of Achievement for Fundamentals of Agents issued by Hugging Face to Shrinidhi S Badiger',
+    details:
+      'Completed Unit 1: Foundations of Agents in the Hugging Face Agents Course, exploring agentic loops, tool calling, and structured reasoning workflows.',
+    focusAreas: ['Agentic Loops', 'Tool Calling', 'Prompt Engineering'],
   },
   {
     id: 'udemy-dsa',
+    index: '02',
     issuer: 'Udemy',
     title: 'Data Structures and Algorithms in Python',
-    slotLabel: 'CERTIFICATE VISUAL SPACE — UDEMY',
-    mobileSlotLabel: 'Certificate Space',
-    summary:
-      'Structured algorithmic problem solving across arrays, linked lists, trees, graphs, recursion, and time/space complexity analysis in Python.',
+    courseLabel: '46.5 Hours · Instructor: Elshad Karimov',
+    dateLabel: 'Nov 2026',
+    imageSrc: '/DSA%20in%20Python%20Certi.jpg',
+    alt: 'Certificate of Completion for The Complete Data Structures and Algorithms Course in Python issued by Udemy to Shrinidhi Badiger',
+    details:
+      'Completed 46.5 hours of structured algorithmic problem solving across arrays, linked lists, trees, graphs, recursion, and time/space complexity analysis in Python.',
     focusAreas: ['Trees & Graphs', 'Algorithmic Complexity', 'Problem Solving'],
-    variant: 'light',
   },
+];
+
+export const TEXT_CREDENTIALS: TextCredentialItem[] = [
   {
-    id: 'huggingface-agents',
-    issuer: 'Hugging Face Agents Course',
-    title: 'Fundamentals of Agents',
-    slotLabel: 'CERTIFICATE VISUAL SPACE — HUGGING FACE',
-    mobileSlotLabel: 'Certificate Space',
+    id: 'ibm-python',
+    index: '01',
+    category: 'Technical Coursework',
+    issuer: 'IBM',
+    title: 'Python for Data Science',
     summary:
-      'Exploration of modern AI agent architectures, tool-calling loops, prompt orchestration, and structured reasoning workflows.',
-    focusAreas: ['Agentic Loops', 'Tool Calling', 'Prompt Engineering'],
-    variant: 'light',
+      'Foundational coursework covering Python data structures, analytical workflows, NumPy and Pandas manipulation, and data science problem solving.',
+    tags: ['Python Fundamentals', 'NumPy & Pandas', 'Data Analysis'],
+    tone: 'light',
   },
   {
     id: 'aifi-appreciation',
+    index: '02',
+    category: 'Community Recognition',
     issuer: 'AiFI — REVA University',
-    title: 'Event Organising & Appreciation Certificates',
-    slotLabel: 'CERTIFICATE & APPRECIATION GALLERY SPACE',
-    mobileSlotLabel: 'Appreciation Space',
+    title: 'AiFI Appreciation Certificate',
     summary:
-      'Recognition for core team contributions in media direction, visual design, social outreach, and coordinating AIML club workshops and hackathons.',
-    focusAreas: ['Media Direction', 'Event Coordination', 'Community Leadership'],
-    variant: 'dark',
+      'Recognition for core team contributions in visual direction, media design, and digital outreach for AiFI — The AIML Club.',
+    tags: ['Media & Design', 'Visual Direction', 'Core Team'],
+    tone: 'warm',
+  },
+  {
+    id: 'aifi-event-organising',
+    index: '03',
+    category: 'Event Leadership',
+    issuer: 'AiFI — REVA University',
+    title: 'AiFI Event Organising Team Appreciation Certificate',
+    summary:
+      'Awarded for organising and coordinating technical workshops, club sessions, and hackathon operations with the AiFI student community.',
+    tags: ['Event Coordination', 'Workshops', 'Hackathons'],
+    tone: 'dark',
   },
 ];
