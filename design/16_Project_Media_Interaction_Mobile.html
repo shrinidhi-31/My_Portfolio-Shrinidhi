@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Media Interaction State — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e548f182032aa511===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'porcelain': '#F5F1E9',
+        'warm-beige': '#E8DFD1',
+        'alabaster-grey': '#D6D5CF',
+        'grey-olive': '#A5A69A',
+        'muted-olive': '#77796A',
+        'charcoal': '#343431',
+        'deep-berry': '#713B52',
+        'midnight-violet': '#343047',
+        'dusty-rose': '#B58A78',
+        'on-surface-muted': '#585A4D',
+        'light-surface': '#F5F1E9',
+        'light-on-surface': '#343431',
+        'light-surface-container-low': '#E8DFD1',
+        'light-on-surface-container-low': '#343431',
+        'light-surface-container': '#D6D5CF',
+        'light-on-surface-container': '#343431',
+        'light-primary': '#713B52',
+        'light-on-primary': '#F5F1E9',
+        'light-secondary': '#343047',
+        'light-on-secondary': '#F5F1E9',
+        'light-tertiary': '#B58A78',
+        'light-on-tertiary': '#2D2D2B',
+        'light-outline': '#A5A69A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-secondary text-light-on-secondary font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <header class="border-b border-muted-olive">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between">
+        <span class="font-mono text-mono-md text-warm-beige uppercase" data-design-text-token="mono-md">Media Viewer</span>
+        <button type="button" class="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-muted-olive text-light-on-secondary" aria-label="Close viewer">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-6 flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-2">
+        <span class="font-mono text-mono-md text-grey-olive uppercase" data-design-text-token="mono-md">01 / 03 — RushPass</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-secondary" data-design-text-token="headline-lg-mobile">Interface Walkthrough</h1>
+      </div>
+
+      <!-- Media Frame -->
+      <div class="bg-light-surface text-charcoal rounded-sm p-3 flex flex-col gap-3">
+        <div class="w-full h-64 bg-light-surface-container-low border border-alabaster-grey rounded-xs p-2 flex items-center justify-center">
+          <img id="mobile-media-stage" src="https://lh3.googleusercontent.com/aida/ALJJyrBdvTrV4_2tfDS8faKuYS3wvtvAo0-R0MRguE_0M7mtkXEiXtH2bf4JxbRnNIHUyfFlexfoLTvYvshXF4r2sbuwHatHjfhgyC1UXd_LTt8OjG8UqbAon_kL6CY4Fxmqtt75BqHVe29S_009ZTfixwkvcNfSuHJhOITE67dBqccuHWfdptNgalhKD_nBngNuYZqHouDZVdQDmrITNgqUd86xTWrsWUBWuQx_p2YkqIZWi2UtvXHlGvgq3Q" alt="Project screenshot on mobile viewer" class="w-full h-full object-contain" data-stitch-original-src="16719ddb4ea31e7e===../../uploads/rushpass-1-c1f0ba.png">
+        </div>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          RushPass — Passenger Home &amp; Smart Crowd Radar.
+        </p>
+      </div>
+
+      <!-- Mode Toggle & Optional Video State -->
+      <div class="flex flex-col gap-3">
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" class="min-h-11 rounded-sm bg-light-primary text-light-on-primary font-mono text-mono-md" data-design-text-token="mono-md">Screenshots</button>
+          <button type="button" disabled class="min-h-11 rounded-sm border border-muted-olive text-porcelain font-mono text-mono-md" data-design-text-token="mono-md">Video (Pending)</button>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div class="grid grid-cols-4 gap-2 pt-2">
+          <button type="button" onclick="document.getElementById(&#39;mobile-media-stage&#39;).src=&#39;../../uploads/rushpass-1-c1f0ba.png&#39;" class="border-2 border-dusty-rose rounded-xs p-0.5 bg-light-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdvTrV4_2tfDS8faKuYS3wvtvAo0-R0MRguE_0M7mtkXEiXtH2bf4JxbRnNIHUyfFlexfoLTvYvshXF4r2sbuwHatHjfhgyC1UXd_LTt8OjG8UqbAon_kL6CY4Fxmqtt75BqHVe29S_009ZTfixwkvcNfSuHJhOITE67dBqccuHWfdptNgalhKD_nBngNuYZqHouDZVdQDmrITNgqUd86xTWrsWUBWuQx_p2YkqIZWi2UtvXHlGvgq3Q" alt="Passenger Home" class="w-full h-16 object-contain" data-stitch-original-src="16719ddb4ea31e7e===../../uploads/rushpass-1-c1f0ba.png">
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;mobile-media-stage&#39;).src=&#39;../../uploads/rushpass-2-610321.png&#39;" class="border border-muted-olive rounded-xs p-0.5 bg-light-surface opacity-85">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOzp-uBrrjgKjQPWOjy3OOWCliOTZVOr1konbgoq9kLFQ1sV_mjxANr1qPcQihS0EXO5Zba8FQUkJWQAp0Bpd5J-ASr7czlCwkcjyfCDZuwRNdEG87iFhGYej6lBLoIiAB19U_ZrOrC3dyZEZ7BUDvGmkQ7Ypj463ijW6w06pytdTyZ2C9XT_LQKX_MzgC491wENbWU_akZ94slNrGutYMdR_N1r-ZMHPX_YALWMrZYqm-SAd90A2YXg" alt="Available Buses" class="w-full h-16 object-contain" data-stitch-original-src="c2448636bea661d9===../../uploads/rushpass-2-610321.png">
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;mobile-media-stage&#39;).src=&#39;../../uploads/rushpass-8-acb77b.png&#39;" class="border border-muted-olive rounded-xs p-0.5 bg-light-surface opacity-85">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOKALMUqtGf6MDFwkefgu9k7FmPuj7Mu-qBvuKYjgczvojF91FwH1SYEjXX_2ZWQf67_OSGU8S9hT_uCk1aWv4FOLaEeDS_7BbblEDaDqZpIeIQAKDoqom1U-BFvfg4p7e-GIhC-VSGRIP-W7kQqZR_0kk9hlRNNyDlJSEEcKAhq5mlIp6vT4Yd2F3pQpU9ypaab3bcnuF47LE9Pf0-hg_0OmxftYZCv8OIoNvGov05iE8WQ_Af4IVqg" alt="Manage Occupancy" class="w-full h-16 object-contain" data-stitch-original-src="5a8cf2dc8d6bd599===../../uploads/rushpass-8-acb77b.png">
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;mobile-media-stage&#39;).src=&#39;../../uploads/rushpass-9-929516.png&#39;" class="border border-muted-olive rounded-xs p-0.5 bg-light-surface opacity-85">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-8YwyBOFTqpGvGOB4Z4GN9x1MWNoqduwg-EPPcRBhms-6VIdat9EUuM3V7x0c9axO3S74FjsembE6t1JA4NAj62G6Y6-YTghxc3zTuIJPeEsmE_-UwPtLnaZY3y0xwdCiwz_YLMkZpKK7EK0Gl1i-X0TW-nwnXCxWtxlFzjdYnd-ngCcOaf-Wswomkt_DTa2hL7zgzLv5bsyg4fTvMeN3cjUlPl9r-nxR0udtt5CHPQC6LdzaSm0wOA" alt="Conductor Dashboard" class="w-full h-16 object-contain" data-stitch-original-src="e2bffef83fd949a6===../../uploads/rushpass-9-929516.png">
+          </button>
+        </div>
+      </div>
+
+      <!-- Touch-friendly Prev / Next -->
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" class="min-h-12 rounded-sm border border-muted-olive flex items-center justify-center gap-2 font-mono text-mono-md text-light-on-secondary">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="mono-md">Previous</span>
+        </button>
+        <button type="button" class="min-h-12 rounded-sm border border-muted-olive flex items-center justify-center gap-2 font-mono text-mono-md text-light-on-secondary">
+          <span data-design-text-token="mono-md">Next</span>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="border-t border-muted-olive px-page-margin-mobile py-4 flex items-center justify-between font-mono text-mono-md text-grey-olive">
+      <span data-design-text-token="mono-md">MEDIA INTERACTION</span>
+      <span data-design-text-token="mono-md">MOBILE</span>
+    </footer>
+  </div>
+
+
+</body></html>

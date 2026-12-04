@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaccination Management System — Shrinidhi S Badiger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e548f182032aa511===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'porcelain': '#F5F1E9',
+        'warm-beige': '#E8DFD1',
+        'alabaster-grey': '#D6D5CF',
+        'grey-olive': '#A5A69A',
+        'muted-olive': '#77796A',
+        'charcoal': '#343431',
+        'deep-berry': '#713B52',
+        'midnight-violet': '#343047',
+        'dusty-rose': '#B58A78',
+        'on-surface-muted': '#585A4D',
+        'light-surface': '#F5F1E9',
+        'light-on-surface': '#343431',
+        'light-surface-container-low': '#E8DFD1',
+        'light-on-surface-container-low': '#343431',
+        'light-surface-container': '#D6D5CF',
+        'light-on-surface-container': '#343431',
+        'light-primary': '#713B52',
+        'light-on-primary': '#F5F1E9',
+        'light-secondary': '#343047',
+        'light-on-secondary': '#F5F1E9',
+        'light-tertiary': '#B58A78',
+        'light-on-tertiary': '#2D2D2B',
+        'light-outline': '#A5A69A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-alabaster-grey">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-6">
+        <a href="#selected-work" class="inline-flex items-center gap-2 font-mono text-mono-md text-charcoal hover:text-light-primary transition-colors">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="mono-md">Back to Selected Work</span>
+        </a>
+        <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">Case Study 05 / 05</span>
+        <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-alabaster-grey bg-light-surface-container-low text-charcoal font-mono text-mono-md">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">apps</span>
+          <span data-design-text-token="mono-md">Index</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-16 flex flex-col gap-16">
+      <!-- Header -->
+      <section class="border-b border-alabaster-grey pb-10 flex flex-col gap-4">
+        <span class="font-mono text-mono-md text-light-primary uppercase tracking-widest" data-design-text-token="mono-md">Healthcare / Application Development</span>
+        <h1 class="font-display text-display-xl text-charcoal max-w-4xl" data-design-text-token="display-xl">
+          VACCINATION MANAGEMENT SYSTEM
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-muted max-w-prose" data-design-text-token="body-lg">
+          An academic and software development project built to organise vaccination scheduling, recipient records, and structured administrative workflows.
+        </p>
+      </section>
+
+      <!-- Actual Application Screenshot Gallery Area -->
+      <section class="bg-light-surface-container-low border border-alabaster-grey rounded-sm p-6 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">Actual Application Screenshots — 08 Screens</span>
+            <span id="featured-caption" class="font-mono text-mono-md text-charcoal" data-design-text-token="mono-md">FIG. 01 / 08 — VAXCARE LANDING &amp; OVERVIEW</span>
+          </div>
+          <button type="button" onclick="openLightbox(currentIndex)" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-alabaster-grey bg-light-surface text-charcoal font-mono text-mono-md hover:border-charcoal transition-colors" data-design-text-token="mono-md">
+            <span>View Enlarged Gallery</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_full</span>
+          </button>
+        </div>
+
+        <!-- Large Featured Screenshot Stage -->
+        <div id="featured-stage" onclick="openLightbox(currentIndex)" role="button" tabindex="0" class="relative aspect-video w-full max-h-[480px] bg-light-surface border border-alabaster-grey rounded-xs p-4 flex items-center justify-center overflow-hidden cursor-pointer group">
+          <img id="featured-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA91WaBlFsl0BprHrdlF0Osuc3HYkYi1ZQFBk_Acu42E8AThu2F1IPAy5ZBXlKdSYwyXhHAriekFM_mmRNBfXCm6Z1bUprGgkbc19s89tnhu4fEQZbnKN0gPuIAyhd6xV73aEiTN8d8egNuCkAGmAGOiTP52yM04xpniqJA1ztIblmCdV1GTiFididBCCGbw7j2i6kKwLt2MRnBhFkdtstVRM6omzG3cBCVZ2MDiPCwpTGq0J79xnWt" alt="Vaccination Management System VaxCare Landing screenshot" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-[1.02]" data-stitch-original-src="619a73ea02d03072===../../uploads/vaccination-1-dc4a4c.png">
+          <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-secondary text-porcelain font-mono text-mono-md opacity-90 group-hover:opacity-100 transition-opacity">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">zoom_out_map</span>
+            <span data-design-text-token="mono-md">Enlarge</span>
+          </span>
+        </div>
+
+        <!-- Optional Video Container (hidden until demo recording is attached) -->
+        <div id="vax-video-player" class="hidden aspect-video w-full bg-light-surface border border-alabaster-grey rounded-xs overflow-hidden">
+          <video controls class="w-full h-full object-contain" preload="metadata"></video>
+        </div>
+
+        <!-- 8-Screen Supporting Preview Strip -->
+        <div id="thumb-grid" class="grid grid-cols-4 gap-4">
+          <button type="button" onclick="selectScreen(0)" class="thumb-btn text-left bg-light-surface border-2 border-light-primary rounded-sm p-2.5 flex flex-col gap-2 transition-all duration-state-change hover:-translate-y-0.5 group">
+            <div class="aspect-video w-full bg-light-surface-container-low border border-alabaster-grey rounded-xs p-1 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA91WaBlFsl0BprHrdlF0Osuc3HYkYi1ZQFBk_Acu42E8AThu2F1IPAy5ZBXlKdSYwyXhHAriekFM_mmRNBfXCm6Z1bUprGgkbc19s89tnhu4fEQZbnKN0gPuIAyhd6xV73aEiTN8d8egNuCkAGmAGOiTP52yM04xpniqJA1ztIblmCdV1GTiFididBCCGbw7j2i6kKwLt2MRnBhFkdtstVRM6omzG3cBCVZ2MDiPCwpTGq0J79xnWt" alt="VaxCare Landing Overview" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105" data-stitch-original-src="619a73ea02d03072===../../uploads/vaccination-1-dc4a4c.png">
+            </div>
+            <span class="font-mono text-mono-md text-charcoal truncate" data-design-text-token="mono-md">01. Landing &amp; Overview</span>
+          </button>
+          <button type="button" onclick="selectScreen(1)" class="thumb-btn text-left bg-light-surface border border-alabaster-grey rounded-sm p-2.5 flex flex-col gap-2 transition-all duration-state-change hover:-translate-y-0.5 hover:border-charcoal group">
+            <div class="aspect-video w-full bg-light-surface-container-low border border-alabaster-grey rounded-xs p-1 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3GKPOtTxw--4D1SAGyhAZsZA9ITMhDwtBsXMkhva8T4OoXVWuXSyRk8OtGNOzm82OB4Ec7sAA4izWMLGdh2QenbWC5UpqIGF5yn2k0zMk-43iHUehUOnkKAf5Zz0KX-_KBPMIxChViPH3ErP_xGs5PdQh875b_4Kf7rXc-lo2DVxJ-Cl17TXdj94_PVqE8t14NfSLHfTHD6NTZt-xh4PKyQ4QXWRjk67JvDPXA-1zeuPZb0PGIxhuGA" alt="Patient Sign In" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105" data-stitch-original-src="83f33be0328ce88c===../../uploads/vaccination-2-5c3f18.png">
+            </div>
+            <span class="font-mono text-mono-md text-on-surface-muted truncate" data-design-text-token="mono-md">02. Patient Login</span>
+          </button>
+          <button type="button" onclick="selectScreen(2)" class="thumb-btn text-left bg-light-surface border border-alabaster-grey rounded-sm p-2.5 flex flex-col gap-2 transition-all duration-state-change hover:-translate-y-0.5 hover:border-charcoal group">
+            <div class="aspect-video w-full bg-light-surface-container-low border border-alabaster-grey rounded-xs p-1 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqa-yEPhr6IWZ99UoJGOHflxg51uvuS48VmuKOGDisGdBpbKdHVrYIoDILBoz-7PVQ5LHeQqNlKnlYd_kzsC-atwdO5AVr30LMamjvk5BAIl9kmKmU-LIM7g9bmFrhu0HDZ0jHq3OG7oTsVRpSWj9Ugl08GjUVdpe0w2xfFYoPeuWZTBsccsei7jxu-izW9Jg5zflwcYQfDhAeilI7EYIYD-h8aJX9jf-Eryzrngqs5uOyFaEHo3JQfQ" alt="Create Patient Account" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105" data-stitch-original-src="1fc84b441d2a793a===../../uploads/vaccination-3-8af97b.png">
+            </div>
+            <span class="font-mono text-mono-md text-on-surface-muted truncate" data-design-text-token="mono-md">03. Registration</span>
+          </button>
+          <button type="button" onclick="selectScreen(3)" class="thumb-btn text-left bg-light-surface border border-alabaster-grey rounded-sm p-2.5 flex flex-col gap-2 transition-all duration-state-change hover:-translate-y-0.5 hover:border-charcoal group">
+            <div class="aspect-video w-full bg-light-surface-container-low border border-alabaster-grey rounded-xs p-1 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHc9lVQM7aDyp1iewiVTIwyfN2nzBtvc7OTImyErpLafSBUYgT_Nc1oLdGMHdqfPt2aF5X59qLp3y-KOOgSmh7ZoYZFHrHQ0RUJY_T8LOsB9AewzJrfTb277pAjuEa6gQj01QVyuHz3X56PjXeLHWLG1N1v5v6bDhsizCKcIZnqWcRfzLmeOPKyZtywad04NWVpBAuALbOGK_WGR82yqmgysDeuqe4frtlU0yftPtT4mtfh5BbihqA" alt="Patient Dashboard" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105" data-stitch-original-src="4423e19831444320===../../uploads/vaccination-4-498038.png">
+            </div>
+            <span class="font-mono text-mono-md text-on-surface-muted truncate" data-design-text-token="mono-md">04. Patient Dashboard</span>
+          </button>
+          <button type="button" onclick="selectScreen(4)" class="thumb-btn text-left bg-light-surface border border-alabaster-grey rounded-sm p-2.5 flex flex-col gap-2 transition-all duration-state-change hover:-translate-y-0.5 hover:border-charcoal group">
+            <div class="aspect-video w-full bg-light-surface-container-low border border-alabaster-grey rounded-xs p-1 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIJAvAYNNxyQOhofCzaKFd2zo1Q-Fu-1jijjORWVC-fP0Y1ldM9FrhPDnQTimqMrl1vULnwU4rS2XlWOSeBG_lVZbqW_kbQi6qfEvPpWBoN0wsRji8BpoX9AIjNgeMhsArJ-5-vbRakMfkUJH5wzlQwrEmkVUUjI-5cr3F7f8rysJgTir9mJ382xaiWFThCpOmuONcZWQ6SVx8n4Xe-bWNSUVmnSo0FPGyVd1NlDv6QvCQu8mjJld6cQ" alt="Book a Vaccination" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105" data-stitch-original-src="a2bd86d64aee2a65===../../uploads/vaccination-5-5b0fe9.png">
+            </div>
+            <span class="font-mono text-mono-md text-on-surface-muted truncate" data-design-text-token="mono-md">05. Book Appointment</span>
+          </button>
+          <button type="button" onclick="selectScreen(5)" class="thumb-btn text-left bg-light-surface border border-alabaster-grey rounded-sm p-2.5 flex flex-col gap-2 transition-all duration-state-change hover:-translate-y-0.5 hover:border-charcoal group">
+            <div class="aspect-video w-full bg-light-surface-container-low border border-alabaster-grey rounded-xs p-1 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMjuV2BejkSUVQk89UxAabEEklYdwOiKVCKxzCsYiLdTh-X4etLzbWFOSSWXxLIJ6J_km8TK4QijDi43KvC3gWYribaXpQGfw7cPQXDe5s9udYLNojfW12MltT45Y1BEu_0Om82rssxppdjiPjNyR_Tvc7-NToRnsSwjxaXX7Pw0BLhHFUGAJkEeRcOmWFsrqN6t3Idni_AJrVN1UKzdDeWxTIaYRVqbj3FMaMqBiPRn_btyaNGb1ADg" alt="Vaccination Records" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105" data-stitch-original-src="5d88cfbf25440251===../../uploads/vaccination-6-acad31.png">
+            </div>
+            <span class="font-mono text-mono-md text-on-surface-muted truncate" data-design-text-token="mono-md">06. Health Records</span>
+          </button>
+          <button type="button" onclick="selectScreen(6)" class="thumb-btn text-left bg-light-surface border border-alabaster-grey rounded-sm p-2.5 flex flex-col gap-2 transition-all duration-state-change hover:-translate-y-0.5 hover:border-charcoal group">
+            <div class="aspect-video w-full bg-light-surface-container-low border border-alabaster-grey rounded-xs p-1 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyIyFlmtRj0PnCoSTzPN5Sbv9PwIc9j9LJh54svQuESOhX3TbR3D9vYOA6LWaoOeZ_urVUYrIrmsOEPADX-CF9YKb98qbOwjRZXV_p-xhqjLdobs-3IqjCBCHD3sDI-IeER9MFxasK9tKszSqzM_Tgz7ixm65h0FL9unIY2eqW562Z7CcYLjmQ2jOMEygiPdwCiGmjAKiZPBHw2HIBDQUhQPpV1w2HZfoGv9soIPn99XiCTt9-XbZh" alt="Vaccination Center Finder" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105" data-stitch-original-src="f2053f36b3f30c98===../../uploads/vaccination-7-cd1d5d.png">
+            </div>
+            <span class="font-mono text-mono-md text-on-surface-muted truncate" data-design-text-token="mono-md">07. Center Finder</span>
+          </button>
+          <button type="button" onclick="selectScreen(7)" class="thumb-btn text-left bg-light-surface border border-alabaster-grey rounded-sm p-2.5 flex flex-col gap-2 transition-all duration-state-change hover:-translate-y-0.5 hover:border-charcoal group">
+            <div class="aspect-video w-full bg-light-surface-container-low border border-alabaster-grey rounded-xs p-1 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiaWKYnkKHs5g36Th2imzasxvAF6kbg52m0aBYI9ClLEb1M2Gu7_tsHMM1kqZsDQ_8SdpHF7rNkNKL-ema4IzZYNet0Ffl82w7LR0K4PpzI0Fb61JgGJ4IIYpUwYCuoDA3T7XVu1utloeXSjuLF27pPZUzZYlBQ8aFIvdSJJzDTii2aDNjjQk56EYijna3xS4CdjF7klYzdEU3BozwVlc5zWPmt7mLqfF3iPejMqZusqjvzNtT7hoHIA" alt="Smart Dose Reminder" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105" data-stitch-original-src="3884b6f9cb73c6de===../../uploads/vaccination-8-d8aac1.png">
+            </div>
+            <span class="font-mono text-mono-md text-on-surface-muted truncate" data-design-text-token="mono-md">08. Dose Reminder</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Problem, Solution & Workflow -->
+      <section class="grid grid-cols-12 gap-8 border-b border-alabaster-grey pb-14">
+        <div class="col-span-4 flex flex-col gap-3">
+          <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">Problem &amp; Proposed Solution</span>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Manual vaccination record keeping creates scheduling friction and fragmented tracking. The application centralises recipient registration, appointment slots, and dose status tracking in one structured interface.
+          </p>
+        </div>
+        <div class="col-span-4 bg-light-surface border border-alabaster-grey rounded-sm p-6 flex flex-col gap-3">
+          <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">Application Workflow</span>
+          <p class="font-body text-body-md text-charcoal" data-design-text-token="body-md">
+            1. Register recipient details → 2. Assign vaccination slot → 3. Record dose administration status → 4. Review structured records.
+          </p>
+        </div>
+        <div class="col-span-4 bg-light-surface-container-low border border-alabaster-grey rounded-sm p-6 flex flex-col gap-3">
+          <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">Verified Features</span>
+          <p class="font-body text-body-md text-charcoal" data-design-text-token="body-md">
+            Recipient record entry, appointment scheduling views, and structured status tables backed by relational database storage.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contribution, Tech, Challenges, Status -->
+      <section class="grid grid-cols-12 gap-8">
+        <div class="col-span-4 flex flex-col gap-3">
+          <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">My Contribution</span>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Designed the interface layout, structured the relational database schema, and implemented core CRUD workflows.
+          </p>
+        </div>
+        <div class="col-span-4 flex flex-col gap-3">
+          <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">Technologies Used</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full border border-alabaster-grey font-mono text-mono-md text-charcoal" data-design-text-token="mono-md">HTML</span>
+            <span class="px-3 py-1.5 rounded-full border border-alabaster-grey font-mono text-mono-md text-charcoal" data-design-text-token="mono-md">CSS</span>
+            <span class="px-3 py-1.5 rounded-full border border-alabaster-grey font-mono text-mono-md text-charcoal" data-design-text-token="mono-md">JavaScript</span>
+            <span class="px-3 py-1.5 rounded-full border border-alabaster-grey font-mono text-mono-md text-charcoal" data-design-text-token="mono-md">MySQL</span>
+          </div>
+        </div>
+        <div class="col-span-4 flex flex-col gap-3">
+          <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">Challenges, Learnings &amp; Status</span>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Structuring clear relational tables and readable form flows. Status: Completed academic software project (not deployed in clinical production).
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-alabaster-grey bg-light-surface">
+      <div class="max-w-7xl mx-auto px-page-margin py-8 flex items-center justify-between">
+        <span class="font-mono text-mono-md text-on-surface-muted" data-design-text-token="mono-md">© 2026 SHRINIDHI S BADIGER</span>
+        <span class="font-mono text-mono-md text-on-surface-muted" data-design-text-token="mono-md">CASE STUDY — VACCINATION MANAGEMENT</span>
+      </div>
+    </footer>
+  </div>
+  <!-- Enlarged Gallery Lightbox Modal -->
+  <div id="vax-lightbox" class="hidden fixed inset-0 z-50 bg-light-secondary text-porcelain flex flex-col justify-between p-page-margin" role="dialog" aria-modal="true" aria-label="Vaccination Management System enlarged screenshot gallery">
+    <div class="max-w-7xl w-full mx-auto flex items-center justify-between border-b border-muted-olive pb-4">
+      <div class="flex items-center gap-4">
+        <span id="lb-counter" class="font-mono text-mono-md text-warm-beige" data-design-text-token="mono-md">01 / 08</span>
+        <span id="lb-title" class="font-headline text-headline-sm text-porcelain" data-design-text-token="headline-sm">VaxCare Landing &amp; Overview</span>
+      </div>
+      <button type="button" onclick="closeLightbox()" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-muted-olive text-porcelain font-mono text-mono-md hover:bg-light-primary transition-colors">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+        <span data-design-text-token="mono-md">Close</span>
+      </button>
+    </div>
+
+    <div class="max-w-6xl w-full mx-auto flex-1 flex items-center justify-between gap-6 py-6 min-h-0">
+      <button type="button" onclick="stepLightbox(-1)" class="inline-flex items-center justify-center w-12 h-12 rounded-sm border border-muted-olive text-porcelain hover:bg-light-primary transition-colors shrink-0" aria-label="Previous screenshot">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="flex-1 h-full max-h-[72vh] bg-light-surface border border-alabaster-grey rounded-sm p-4 flex items-center justify-center overflow-hidden">
+        <img id="lb-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA91WaBlFsl0BprHrdlF0Osuc3HYkYi1ZQFBk_Acu42E8AThu2F1IPAy5ZBXlKdSYwyXhHAriekFM_mmRNBfXCm6Z1bUprGgkbc19s89tnhu4fEQZbnKN0gPuIAyhd6xV73aEiTN8d8egNuCkAGmAGOiTP52yM04xpniqJA1ztIblmCdV1GTiFididBCCGbw7j2i6kKwLt2MRnBhFkdtstVRM6omzG3cBCVZ2MDiPCwpTGq0J79xnWt" alt="Enlarged Vaccination Management System screenshot" class="w-full h-full object-contain" data-stitch-original-src="619a73ea02d03072===../../uploads/vaccination-1-dc4a4c.png">
+      </div>
+      <button type="button" onclick="stepLightbox(1)" class="inline-flex items-center justify-center w-12 h-12 rounded-sm border border-muted-olive text-porcelain hover:bg-light-primary transition-colors shrink-0" aria-label="Next screenshot">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
+
+    <div class="max-w-7xl w-full mx-auto border-t border-muted-olive pt-4 flex items-center justify-between">
+      <span id="lb-caption" class="font-body text-body-md text-warm-beige" data-design-text-token="body-md">Public landing view introducing VaxCare with upcoming dose summary and quick entry actions.</span>
+      <span class="font-mono text-mono-md text-warm-beige" data-design-text-token="mono-md">VACCINATION MANAGEMENT SYSTEM</span>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="619a73ea02d03072===../../uploads/vaccination-1-dc4a4c.png|||83f33be0328ce88c===../../uploads/vaccination-2-5c3f18.png|||1fc84b441d2a793a===../../uploads/vaccination-3-8af97b.png|||4423e19831444320===../../uploads/vaccination-4-498038.png|||a2bd86d64aee2a65===../../uploads/vaccination-5-5b0fe9.png|||5d88cfbf25440251===../../uploads/vaccination-6-acad31.png|||f2053f36b3f30c98===../../uploads/vaccination-7-cd1d5d.png|||3884b6f9cb73c6de===../../uploads/vaccination-8-d8aac1.png">
+    const vaxScreens = [
+      {
+        src: "https://lh3.googleusercontent.com/aida/ALJJyrA91WaBlFsl0BprHrdlF0Osuc3HYkYi1ZQFBk_Acu42E8AThu2F1IPAy5ZBXlKdSYwyXhHAriekFM_mmRNBfXCm6Z1bUprGgkbc19s89tnhu4fEQZbnKN0gPuIAyhd6xV73aEiTN8d8egNuCkAGmAGOiTP52yM04xpniqJA1ztIblmCdV1GTiFididBCCGbw7j2i6kKwLt2MRnBhFkdtstVRM6omzG3cBCVZ2MDiPCwpTGq0J79xnWt",
+        title: "VaxCare Landing & Overview",
+        fig: "FIG. 01 / 08 — VAXCARE LANDING & OVERVIEW",
+        caption: "Public landing view introducing VaxCare with upcoming dose summary and quick entry actions."
+      },
+      {
+        src: "https://lh3.googleusercontent.com/aida/ALJJyrB3GKPOtTxw--4D1SAGyhAZsZA9ITMhDwtBsXMkhva8T4OoXVWuXSyRk8OtGNOzm82OB4Ec7sAA4izWMLGdh2QenbWC5UpqIGF5yn2k0zMk-43iHUehUOnkKAf5Zz0KX-_KBPMIxChViPH3ErP_xGs5PdQh875b_4Kf7rXc-lo2DVxJ-Cl17TXdj94_PVqE8t14NfSLHfTHD6NTZt-xh4PKyQ4QXWRjk67JvDPXA-1zeuPZb0PGIxhuGA",
+        title: "Patient Login",
+        fig: "FIG. 02 / 08 — PATIENT LOGIN",
+        caption: "Clean authentication card for returning patients to sign in with email and password."
+      },
+      {
+        src: "https://lh3.googleusercontent.com/aida/ALJJyrAqa-yEPhr6IWZ99UoJGOHflxg51uvuS48VmuKOGDisGdBpbKdHVrYIoDILBoz-7PVQ5LHeQqNlKnlYd_kzsC-atwdO5AVr30LMamjvk5BAIl9kmKmU-LIM7g9bmFrhu0HDZ0jHq3OG7oTsVRpSWj9Ugl08GjUVdpe0w2xfFYoPeuWZTBsccsei7jxu-izW9Jg5zflwcYQfDhAeilI7EYIYD-h8aJX9jf-Eryzrngqs5uOyFaEHo3JQfQ",
+        title: "Patient Registration",
+        fig: "FIG. 03 / 08 — PATIENT REGISTRATION",
+        caption: "Account creation form capturing full name, phone, email, date of birth, gender, and address."
+      },
+      {
+        src: "https://lh3.googleusercontent.com/aida/ALJJyrBHc9lVQM7aDyp1iewiVTIwyfN2nzBtvc7OTImyErpLafSBUYgT_Nc1oLdGMHdqfPt2aF5X59qLp3y-KOOgSmh7ZoYZFHrHQ0RUJY_T8LOsB9AewzJrfTb277pAjuEa6gQj01QVyuHz3X56PjXeLHWLG1N1v5v6bDhsizCKcIZnqWcRfzLmeOPKyZtywad04NWVpBAuALbOGK_WGR82yqmgysDeuqe4frtlU0yftPtT4mtfh5BbihqA",
+        title: "Patient Dashboard",
+        fig: "FIG. 04 / 08 — PATIENT DASHBOARD",
+        caption: "Central dashboard with quick actions and a step-by-step Vaccination Journey progress tracker."
+      },
+      {
+        src: "https://lh3.googleusercontent.com/aida/ALJJyrAIJAvAYNNxyQOhofCzaKFd2zo1Q-Fu-1jijjORWVC-fP0Y1ldM9FrhPDnQTimqMrl1vULnwU4rS2XlWOSeBG_lVZbqW_kbQi6qfEvPpWBoN0wsRji8BpoX9AIjNgeMhsArJ-5-vbRakMfkUJH5wzlQwrEmkVUUjI-5cr3F7f8rysJgTir9mJ382xaiWFThCpOmuONcZWQ6SVx8n4Xe-bWNSUVmnSo0FPGyVd1NlDv6QvCQu8mjJld6cQ",
+        title: "Book a Vaccination",
+        fig: "FIG. 05 / 08 — BOOK A VACCINATION",
+        caption: "Guided four-step appointment booking flow for selecting vaccine, centre, date, and time slot."
+      },
+      {
+        src: "https://lh3.googleusercontent.com/aida/ALJJyrAMjuV2BejkSUVQk89UxAabEEklYdwOiKVCKxzCsYiLdTh-X4etLzbWFOSSWXxLIJ6J_km8TK4QijDi43KvC3gWYribaXpQGfw7cPQXDe5s9udYLNojfW12MltT45Y1BEu_0Om82rssxppdjiPjNyR_Tvc7-NToRnsSwjxaXX7Pw0BLhHFUGAJkEeRcOmWFsrqN6t3Idni_AJrVN1UKzdDeWxTIaYRVqbj3FMaMqBiPRn_btyaNGb1ADg",
+        title: "Vaccination Records",
+        fig: "FIG. 06 / 08 — VACCINATION RECORDS",
+        caption: "Health record summary showing total, completed, and upcoming doses with downloadable record support."
+      },
+      {
+        src: "https://lh3.googleusercontent.com/aida/ALJJyrCyIyFlmtRj0PnCoSTzPN5Sbv9PwIc9j9LJh54svQuESOhX3TbR3D9vYOA6LWaoOeZ_urVUYrIrmsOEPADX-CF9YKb98qbOwjRZXV_p-xhqjLdobs-3IqjCBCHD3sDI-IeER9MFxasK9tKszSqzM_Tgz7ixm65h0FL9unIY2eqW562Z7CcYLjmQ2jOMEygiPdwCiGmjAKiZPBHw2HIBDQUhQPpV1w2HZfoGv9soIPn99XiCTt9-XbZh",
+        title: "Vaccination Center Finder",
+        fig: "FIG. 07 / 08 — VACCINATION CENTER FINDER",
+        caption: "Location search interface to discover nearby vaccination centres by city, area, or PIN code."
+      },
+      {
+        src: "https://lh3.googleusercontent.com/aida/ALJJyrCiaWKYnkKHs5g36Th2imzasxvAF6kbg52m0aBYI9ClLEb1M2Gu7_tsHMM1kqZsDQ_8SdpHF7rNkNKL-ema4IzZYNet0Ffl82w7LR0K4PpzI0Fb61JgGJ4IIYpUwYCuoDA3T7XVu1utloeXSjuLF27pPZUzZYlBQ8aFIvdSJJzDTii2aDNjjQk56EYijna3xS4CdjF7klYzdEU3BozwVlc5zWPmt7mLqfF3iPejMqZusqjvzNtT7hoHIA",
+        title: "Smart Dose Reminder",
+        fig: "FIG. 08 / 08 — SMART DOSE REMINDER",
+        caption: "Reminder scheduler allowing patients to configure vaccine, dose number, and next due date alerts."
+      }
+    ];
+
+    let currentIndex = 0;
+
+    function selectScreen(idx) {
+      currentIndex = idx;
+      const item = vaxScreens[idx];
+      document.getElementById("featured-img").src = item.src;
+      document.getElementById("featured-img").alt = "Vaccination Management System " + item.title + " screenshot";
+      document.getElementById("featured-caption").textContent = item.fig;
+
+      const btns = document.querySelectorAll(".thumb-btn");
+      btns.forEach((btn, i) => {
+        const label = btn.querySelector("span:last-child");
+        if (i === idx) {
+          btn.classList.remove("border", "border-alabaster-grey");
+          btn.classList.add("border-2", "border-light-primary");
+          if (label) {
+            label.classList.remove("text-on-surface-muted");
+            label.classList.add("text-charcoal");
+          }
+        } else {
+          btn.classList.remove("border-2", "border-light-primary");
+          btn.classList.add("border", "border-alabaster-grey");
+          if (label) {
+            label.classList.remove("text-charcoal");
+            label.classList.add("text-on-surface-muted");
+          }
+        }
+      });
+    }
+
+    function openLightbox(idx) {
+      currentIndex = idx;
+      updateLightbox();
+      document.getElementById("vax-lightbox").classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      document.getElementById("vax-lightbox").classList.add("hidden");
+    }
+
+    function stepLightbox(delta) {
+      currentIndex = (currentIndex + delta + vaxScreens.length) % vaxScreens.length;
+      selectScreen(currentIndex);
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const item = vaxScreens[currentIndex];
+      const num = String(currentIndex + 1).padStart(2, "0");
+      document.getElementById("lb-counter").textContent = num + " / 08";
+      document.getElementById("lb-title").textContent = item.title;
+      document.getElementById("lb-img").src = item.src;
+      document.getElementById("lb-img").alt = "Enlarged Vaccination Management System " + item.title;
+      document.getElementById("lb-caption").textContent = item.caption;
+    }
+
+    document.addEventListener("keydown", function (e) {
+      const lb = document.getElementById("vax-lightbox");
+      if (lb.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+    });
+  </script>
+
+
+</body></html>

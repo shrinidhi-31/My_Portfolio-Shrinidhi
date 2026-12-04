@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shrinidhi S Badiger — The Editorial Architect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e548f182032aa511===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'porcelain': '#F5F1E9',
+        'warm-beige': '#E8DFD1',
+        'alabaster-grey': '#D6D5CF',
+        'grey-olive': '#A5A69A',
+        'muted-olive': '#77796A',
+        'charcoal': '#343431',
+        'deep-berry': '#713B52',
+        'midnight-violet': '#343047',
+        'dusty-rose': '#B58A78',
+        'on-surface-muted': '#585A4D',
+        'light-surface': '#F5F1E9',
+        'light-on-surface': '#343431',
+        'light-surface-container-low': '#E8DFD1',
+        'light-on-surface-container-low': '#343431',
+        'light-surface-container': '#D6D5CF',
+        'light-on-surface-container': '#343431',
+        'light-primary': '#713B52',
+        'light-on-primary': '#F5F1E9',
+        'light-secondary': '#343047',
+        'light-on-secondary': '#F5F1E9',
+        'light-tertiary': '#B58A78',
+        'light-on-tertiary': '#2D2D2B',
+        'light-outline': '#A5A69A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes hexFloat { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    @keyframes hexSlowSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-hex-float { animation: hexFloat 7s ease-in-out infinite; }
+    .animate-hex-spin { animation: hexSlowSpin 48s linear infinite; }
+    .animate-fade-up { animation: fadeUp 0.6s cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .animate-hex-float, .animate-hex-spin, .animate-fade-up { animation: none; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-screen flex flex-col justify-between">
+    <!-- Persistent Minimal Header -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-alabaster-grey">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-6">
+        <a href="#top" class="flex items-center gap-3 group">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="text-light-primary transition-transform duration-state-change group-hover:rotate-30">
+            <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="currentColor" stroke-width="1.5"></polygon>
+            <polygon points="16,7 24,11.5 24,20.5 16,25 8,20.5 8,11.5" stroke="#343047" stroke-width="1.2"></polygon>
+            <circle cx="16" cy="16" r="2.2" fill="#713B52"></circle>
+          </svg>
+          <span class="font-mono text-mono-md text-charcoal tracking-widest uppercase" data-design-text-token="mono-md">SHRINIDHI S BADIGER</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="#home" class="font-mono text-mono-md text-light-primary border-b border-light-primary pb-0.5" data-design-text-token="mono-md">01 / Overview</a>
+          <a href="#work" class="font-mono text-mono-md text-on-surface-muted hover:text-charcoal transition-colors duration-state-change" data-design-text-token="mono-md">02 / Work</a>
+          <a href="#about" class="font-mono text-mono-md text-on-surface-muted hover:text-charcoal transition-colors duration-state-change" data-design-text-token="mono-md">03 / About</a>
+          <a href="#beyond" class="font-mono text-mono-md text-on-surface-muted hover:text-charcoal transition-colors duration-state-change" data-design-text-token="mono-md">04 / Beyond Code</a>
+          <a href="#contact" class="font-mono text-mono-md text-on-surface-muted hover:text-charcoal transition-colors duration-state-change" data-design-text-token="mono-md">05 / Contact</a>
+        </nav>
+
+        <button type="button" onclick="document.getElementById(&#39;nav-overlay&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-alabaster-grey bg-light-surface-container-low text-charcoal font-mono text-mono-md hover:border-charcoal transition-colors duration-state-change" aria-label="Open navigation overlay">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">apps</span>
+          <span data-design-text-token="mono-md">Index</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Expandable Navigation Overlay -->
+    <div id="nav-overlay" class="hidden fixed inset-0 z-50 bg-light-secondary text-light-on-secondary flex flex-col justify-between p-page-margin">
+      <div class="max-w-7xl w-full mx-auto flex items-center justify-between border-b border-muted-olive pb-6">
+        <span class="font-mono text-mono-md uppercase tracking-widest text-dusty-rose" data-design-text-token="mono-md">Editorial Index — Bengaluru</span>
+        <button type="button" onclick="document.getElementById(&#39;nav-overlay&#39;).classList.add(&#39;hidden&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-muted-olive text-light-on-secondary font-mono text-mono-md hover:bg-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+          <span data-design-text-token="mono-md">Close</span>
+        </button>
+      </div>
+      <div class="max-w-7xl w-full mx-auto grid grid-cols-12 gap-8 py-12">
+        <div class="col-span-7 flex flex-col gap-6">
+          <a href="#home" class="font-display text-display-lg text-light-on-secondary hover:text-dusty-rose transition-colors" data-design-text-token="display-lg">01. Overview &amp; Philosophy</a>
+          <a href="#work" class="font-display text-display-lg text-light-on-secondary hover:text-dusty-rose transition-colors" data-design-text-token="display-lg">02. Selected Work (05)</a>
+          <a href="#about" class="font-display text-display-lg text-light-on-secondary hover:text-dusty-rose transition-colors" data-design-text-token="display-lg">03. About &amp; Toolkit</a>
+          <a href="#beyond" class="font-display text-display-lg text-light-on-secondary hover:text-dusty-rose transition-colors" data-design-text-token="display-lg">04. Beyond Code &amp; AiFI</a>
+          <a href="#contact" class="font-display text-display-lg text-light-on-secondary hover:text-dusty-rose transition-colors" data-design-text-token="display-lg">05. Start a Conversation</a>
+        </div>
+        <div class="col-span-5 flex flex-col justify-end gap-4 border-l border-muted-olive pl-8">
+          <span class="font-mono text-mono-md text-dusty-rose uppercase" data-design-text-token="mono-md">Current Academic Base</span>
+          <p class="font-body text-body-md text-porcelain" data-design-text-token="body-md">B.Tech Artificial Intelligence &amp; Machine Learning<br>REVA University, Bengaluru</p>
+          <span class="font-mono text-mono-md text-porcelain" data-design-text-token="mono-md">shrinidhisbadiger@gmail.com</span>
+        </div>
+      </div>
+      <div class="max-w-7xl w-full mx-auto border-t border-muted-olive pt-6 flex items-center justify-between font-mono text-mono-md text-grey-olive">
+        <span data-design-text-token="mono-md">AI/ML ENGINEERING + VISUAL DESIGN</span>
+        <span data-design-text-token="mono-md">PORTFOLIO EDITION 2026</span>
+      </div>
+    </div>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-page-margin pt-16 pb-20 border-b border-alabaster-grey">
+        <div class="grid grid-cols-12 gap-8 items-center">
+          <div class="col-span-7 flex flex-col gap-6 animate-fade-up">
+            <div class="flex items-center gap-3">
+              <span class="inline-block w-2 h-2 rounded-full bg-light-primary"></span>
+              <span class="font-mono text-mono-md text-on-surface-muted uppercase tracking-widest" data-design-text-token="mono-md">B.Tech AI &amp; ML — REVA University, Bengaluru</span>
+            </div>
+
+            <h1 class="font-display text-display-xl text-charcoal text-balance" data-design-text-token="display-xl">
+              Hello, I&#39;m Shrinidhi.<br>
+              <span class="italic text-light-primary">A curious mind.</span><br>
+              A creative builder.
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+              I&#39;m an Artificial Intelligence and Machine Learning student exploring the intersection of technology, software development and visual design. I enjoy turning ideas into meaningful digital experiences.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary px-6 py-3 rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Explore My Work</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 bg-transparent text-charcoal border border-charcoal px-6 py-3 rounded-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal">
+                <span data-design-text-token="label-lg">Get In Touch</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6 pt-8 mt-4 border-t border-alabaster-grey">
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-mono-md text-on-surface-muted uppercase" data-design-text-token="mono-md">Focus 01</span>
+                <span class="font-body text-body-md font-semibold text-charcoal" data-design-text-token="body-md">AI/ML &amp; Software</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-mono-md text-on-surface-muted uppercase" data-design-text-token="mono-md">Focus 02</span>
+                <span class="font-body text-body-md font-semibold text-charcoal" data-design-text-token="body-md">UI/UX &amp; Editorial Craft</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-mono text-mono-md text-on-surface-muted uppercase" data-design-text-token="mono-md">Community</span>
+                <span class="font-body text-body-md font-semibold text-charcoal" data-design-text-token="body-md">AiFI Core Team</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signature Dimensional Hexagonal Architecture Visual -->
+          <div class="col-span-5 flex items-center justify-center">
+            <div class="relative w-full max-w-md aspect-square bg-light-surface-container-low border border-alabaster-grey rounded-sm p-8 flex items-center justify-center overflow-hidden">
+              <div class="absolute top-4 left-4 font-mono text-mono-md text-on-surface-muted" data-design-text-token="mono-md">FIG. 01 — HEX ARCHITECTURE</div>
+              <div class="absolute bottom-4 right-4 font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">TECH × DESIGN</div>
+
+              <svg viewBox="0 0 360 360" class="w-full h-full animate-hex-float" fill="none" aria-label="Layered hexagonal architectural geometric illustration">
+                <!-- Outer rotating architectural ring -->
+                <g class="animate-hex-spin" style="transform-box: fill-box; transform-origin: center;">
+                  <circle cx="180" cy="180" r="146" stroke="#D6D5CF" stroke-width="1" stroke-dasharray="4 6"></circle>
+                  <polygon points="180,32 308,106 308,254 180,328 52,254 52,106" stroke="#A5A69A" stroke-width="1"></polygon>
+                </g>
+                <!-- Mid Midnight Violet architectural hexagon -->
+                <polygon points="180,58 286,119 286,241 180,302 74,241 74,119" fill="#E8DFD1" stroke="#343047" stroke-width="1.5"></polygon>
+                <!-- Isometric depth planes -->
+                <path d="M180 58 L180 180 L286 241" stroke="#B58A78" stroke-width="1.2"></path>
+                <path d="M180 180 L74 241" stroke="#B58A78" stroke-width="1.2"></path>
+                <path d="M180 58 L286 119 L180 180 L74 119 Z" fill="#F5F1E9" fill-opacity="0.7" stroke="#343431" stroke-width="1.2"></path>
+                <!-- Inner Deep Berry core hexagon -->
+                <polygon points="180,108 242,144 242,216 180,252 118,216 118,144" fill="#713B52" fill-opacity="0.12" stroke="#713B52" stroke-width="2"></polygon>
+                <!-- Center precision node -->
+                <polygon points="180,146 209,163 209,197 180,214 151,197 151,163" fill="#343047"></polygon>
+                <circle cx="180" cy="180" r="7" fill="#F5F1E9"></circle>
+                <circle cx="180" cy="58" r="3.5" fill="#713B52"></circle>
+                <circle cx="286" cy="241" r="3.5" fill="#343047"></circle>
+                <circle cx="74" cy="241" r="3.5" fill="#B58A78"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Small Introduction to Selected Projects Below the Hero -->
+      <section class="max-w-7xl mx-auto px-page-margin py-16">
+        <div class="flex items-end justify-between border-b border-alabaster-grey pb-6 mb-10">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">02 / Selected Work Preview</span>
+            <h2 class="font-headline text-headline-lg text-charcoal" data-design-text-token="headline-lg">Things I&#39;ve imagined, built and brought to life.</h2>
+          </div>
+          <a href="#selected-work" class="inline-flex items-center gap-2 font-mono text-mono-md text-charcoal hover:text-light-primary transition-colors duration-state-change" data-design-text-token="mono-md">
+            <span>View All Five Projects</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 items-stretch">
+          <!-- Featured 01: RushPass -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-5 bg-light-surface-container-low border border-alabaster-grey rounded-sm p-6 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-light-primary uppercase" data-design-text-token="mono-md">01 / Smart Mobility</span>
+                <span class="font-mono text-mono-md text-on-surface-muted" data-design-text-token="mono-md">Web App</span>
+              </div>
+              <div class="w-full h-44 bg-light-surface border border-alabaster-grey rounded-xs p-2 grid grid-cols-2 gap-2 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdvTrV4_2tfDS8faKuYS3wvtvAo0-R0MRguE_0M7mtkXEiXtH2bf4JxbRnNIHUyfFlexfoLTvYvshXF4r2sbuwHatHjfhgyC1UXd_LTt8OjG8UqbAon_kL6CY4Fxmqtt75BqHVe29S_009ZTfixwkvcNfSuHJhOITE67dBqccuHWfdptNgalhKD_nBngNuYZqHouDZVdQDmrITNgqUd86xTWrsWUBWuQx_p2YkqIZWi2UtvXHlGvgq3Q" alt="RushPass Passenger Home screen" class="w-full h-full object-contain" data-stitch-original-src="16719ddb4ea31e7e===../../uploads/rushpass-1-c1f0ba.png">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-8YwyBOFTqpGvGOB4Z4GN9x1MWNoqduwg-EPPcRBhms-6VIdat9EUuM3V7x0c9axO3S74FjsembE6t1JA4NAj62G6Y6-YTghxc3zTuIJPeEsmE_-UwPtLnaZY3y0xwdCiwz_YLMkZpKK7EK0Gl1i-X0TW-nwnXCxWtxlFzjdYnd-ngCcOaf-Wswomkt_DTa2hL7zgzLv5bsyg4fTvMeN3cjUlPl9r-nxR0udtt5CHPQC6LdzaSm0wOA" alt="RushPass Conductor Dashboard screen" class="w-full h-full object-contain" data-stitch-original-src="e2bffef83fd949a6===../../uploads/rushpass-9-929516.png">
+              </div>
+              <h3 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">RushPass</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Rethinking the bus passenger experience with real-time crowding visibility and passenger-conductor workflows.</p>
+            </div>
+            <footer class="pt-4 border-t border-alabaster-grey flex items-center justify-between">
+              <span class="font-mono text-mono-md text-charcoal" data-design-text-token="mono-md">Read Case Study</span>
+              <span class="material-symbols-outlined text-light-primary text-lg" aria-hidden="true">arrow_outward</span>
+            </footer>
+          </article>
+
+          <!-- Featured 02: TaskFlow -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-4 bg-light-surface border border-alabaster-grey rounded-sm p-6 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-on-surface-muted uppercase" data-design-text-token="mono-md">02 / Productivity</span>
+                <span class="font-mono text-mono-md text-on-surface-muted" data-design-text-token="mono-md">React + Supabase</span>
+              </div>
+              <div class="w-full h-44 bg-light-surface-container-low border border-alabaster-grey rounded-xs p-2 flex items-center justify-center overflow-hidden group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjDWPJCb-iec01nmPgDG0z26Nl20xjE9QsSFvkWo1ZoAzUTZ4jXBk533bkIS7khBor30vPdK0liSAY0XN8w7bMaQaLJ5PJnJFxOQ3xjd7roCnG5rBWRJE6mucOkTMJoQN_BS0E-GOei5bocgUcj1Eo5zK1tienszP_2q-q1UxMRtgtM96RtzI0IcC-Zv6FbmwkaMtFBxvhpI_qKsRo96EdBOUtbkLltPktFBxa4pwhIIzMarYA8n6xWQ" alt="TaskFlow Dashboard interface" class="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105" data-stitch-original-src="2ada64d5d9aadda0===../../uploads/taskflow-1-408e3e.png">
+              </div>
+              <h3 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">TaskFlow</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Focused task organisation and workflow management powered by Supabase integration.</p>
+            </div>
+            <footer class="pt-4 border-t border-alabaster-grey flex items-center justify-between">
+              <span class="font-mono text-mono-md text-charcoal" data-design-text-token="mono-md">Read Case Study</span>
+              <span class="material-symbols-outlined text-light-primary text-lg" aria-hidden="true">arrow_outward</span>
+            </footer>
+          </article>
+
+          <!-- Typography-led Quick Index for 03–05 -->
+          <div class="col-span-3 flex flex-col justify-between gap-4">
+            <a href="#medverify" class="flex-1 bg-light-surface border border-alabaster-grey rounded-sm p-5 flex flex-col justify-between hover:border-charcoal transition-colors duration-state-change">
+              <span class="font-mono text-mono-md text-on-surface-muted" data-design-text-token="mono-md">03 / Healthcare AI</span>
+              <h3 class="font-headline text-headline-sm text-charcoal" data-design-text-token="headline-sm">MedVerify</h3>
+            </a>
+            <a href="#compliance" class="flex-1 bg-light-surface border border-alabaster-grey rounded-sm p-5 flex flex-col justify-between hover:border-charcoal transition-colors duration-state-change">
+              <span class="font-mono text-mono-md text-on-surface-muted" data-design-text-token="mono-md">04 / Smart India Hackathon</span>
+              <h3 class="font-headline text-headline-sm text-charcoal" data-design-text-token="headline-sm">AI Compliance Engine</h3>
+            </a>
+            <a href="#vaccination" class="flex-1 bg-light-surface-container-low border border-alabaster-grey rounded-sm p-5 flex flex-col justify-between hover:border-charcoal transition-colors duration-state-change">
+              <span class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">05 / Healthcare App</span>
+              <h3 class="font-headline text-headline-sm text-charcoal" data-design-text-token="headline-sm">Vaccination Management</h3>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-alabaster-grey bg-light-surface">
+      <div class="max-w-7xl mx-auto px-page-margin py-8 flex items-center justify-between">
+        <span class="font-mono text-mono-md text-on-surface-muted" data-design-text-token="mono-md">© 2026 SHRINIDHI S BADIGER — BENGALURU</span>
+        <span class="font-mono text-mono-md text-on-surface-muted" data-design-text-token="mono-md">THE EDITORIAL ARCHITECT</span>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
