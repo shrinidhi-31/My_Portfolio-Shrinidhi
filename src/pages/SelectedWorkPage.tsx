@@ -61,7 +61,7 @@ export function SelectedWorkPage({ onNavigate, onOpenGallerySelector }: Selected
             </div>
             <div className="bg-light-surface border border-alabaster-grey rounded-xs p-1 md:p-2 flex items-center justify-center overflow-hidden group">
               <SafeImage
-                src={RUSHPASS_SCREENS[8].src}
+                src={RUSHPASS_SCREENS[6].src}
                 alt="RushPass Conductor Dashboard"
                 className="w-full h-40 md:h-72 object-contain transition-transform duration-state-change group-hover:scale-105"
               />
@@ -133,14 +133,14 @@ export function SelectedWorkPage({ onNavigate, onOpenGallerySelector }: Selected
           <div className="grid grid-cols-2 gap-2 md:gap-3">
             <div className="aspect-video bg-light-surface border border-alabaster-grey rounded-xs p-1 md:p-1.5 flex items-center justify-center overflow-hidden group">
               <SafeImage
-                src={TASKFLOW_SCREENS[1].src}
+                src={TASKFLOW_SCREENS[4].src}
                 alt="TaskFlow Today's Tasks view"
                 className="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105"
               />
             </div>
             <div className="aspect-video bg-light-surface border border-alabaster-grey rounded-xs p-1 md:p-1.5 flex items-center justify-center overflow-hidden group">
               <SafeImage
-                src={TASKFLOW_SCREENS[6].src}
+                src={TASKFLOW_SCREENS[2].src}
                 alt="TaskFlow Add New Task view"
                 className="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105"
               />
@@ -224,7 +224,7 @@ export function SelectedWorkPage({ onNavigate, onOpenGallerySelector }: Selected
             </div>
             <div className="aspect-video bg-light-surface-container-low md:bg-light-surface border border-alabaster-grey rounded-xs p-1 md:p-1.5 flex items-center justify-center overflow-hidden group">
               <SafeImage
-                src={VAX_SCREENS[4].src}
+                src={VAX_SCREENS[5].src}
                 alt="Book a Vaccination workflow"
                 className="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105"
               />

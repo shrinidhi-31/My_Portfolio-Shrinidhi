@@ -99,7 +99,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="w-full h-full object-contain"
               />
               <SafeImage
-                src={RUSHPASS_SCREENS[8].src}
+                src={RUSHPASS_SCREENS[6].src}
                 alt="RushPass Conductor Dashboard screen"
                 className="w-full h-full object-contain"
               />
@@ -270,7 +270,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     className="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105"
                   />
                   <SafeImage
-                    src={RUSHPASS_SCREENS[8].src}
+                    src={RUSHPASS_SCREENS[6].src}
                     alt="RushPass Conductor Dashboard screen"
                     className="w-full h-full object-contain transition-transform duration-state-change group-hover:scale-105"
                   />

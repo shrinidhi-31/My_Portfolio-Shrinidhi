@@ -44,7 +44,7 @@ export function TaskFlowCaseStudy({ onNavigate }: TaskFlowCaseStudyProps) {
               type="button"
               onClick={() =>
                 setLinkNotice(
-                  'Live deployment preview can be explored right below across all 08 captured application screens.'
+                  'Live deployment preview can be explored right below across all 10 captured application screens.'
                 )
               }
               className="inline-flex items-center gap-2 border border-charcoal text-charcoal px-5 py-3 rounded-sm font-label text-label-lg hover:bg-light-surface-container-low transition-colors cursor-pointer"
@@ -118,12 +118,12 @@ export function TaskFlowCaseStudy({ onNavigate }: TaskFlowCaseStudyProps) {
         </div>
       </section>
 
-      {/* 08-Screen Supporting Preview Gallery */}
+      {/* 10-Screen Supporting Preview Gallery */}
       <section className="border-b border-alabaster-grey pb-10 md:pb-14 flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div className="flex flex-col gap-1">
             <span className="font-mono text-mono-md text-light-primary uppercase">
-              Interface Archive — 08 Actual Screens
+              Interface Archive — 10 Actual Screens
             </span>
             <h2 className="font-headline text-headline-md text-charcoal">Complete Application Walkthrough</h2>
           </div>

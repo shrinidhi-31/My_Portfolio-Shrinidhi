@@ -28,7 +28,7 @@ const GALLERY_SETS = [
     title: 'TaskFlow',
     route: 'case-taskflow' as RouteId,
     img: TASKFLOW_SCREENS[0].src,
-    screenCount: '08 Screens',
+    screenCount: '10 Screens',
   },
   {
     index: '05',

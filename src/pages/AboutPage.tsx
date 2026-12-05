@@ -31,7 +31,7 @@ export function AboutPage() {
           <div className="bg-light-surface-container-low border border-alabaster-grey rounded-sm p-4">
             <SafeImage
               src={STUDIO_IMAGE_URL}
-              alt="Editorial design studio desk with architectural models"
+              alt="REVA University campus atrium during a student technical event"
               className="w-full h-52 md:h-96 object-cover rounded-xs"
             />
           </div>
